@@ -16,7 +16,7 @@ ShackLink conecta el ordenador de tu cuarto de radio con tu portátil o PC de vi
 
 ## Paso 1: Descarga el programa
 
-Descarga el archivo correspondiente a tu ordenador en **[Releases → v1.1.1](../../releases/latest)**:
+Descarga el archivo correspondiente a tu ordenador en **[Releases](../../releases/latest)**:
 
 * **Para Windows (recomendado — con ventana y botones):**
   Descarga **`shacklink-gui-windows-amd64.exe`**. No requiere instalación: haz doble clic para abrirlo.
