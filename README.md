@@ -1,80 +1,79 @@
 # ShackLink
 
-**Acceso remoto P2P cifrado para radioaficionados sin abrir puertos, sin IP fija y sin gestionar criptomonedas.**
+**Controla tu cuarto de radio o escucha tu receptor SDR desde cualquier lugar, sin tocar el router y sin contratar IP fija.**
 
-ShackLink conecta tu cuarto de radio Windows, tu receptor SDR tras conexión móvil 4G/5G (CGNAT) o tus enlaces Packet/AX.25 mediante túneles cifrados de extremo a extremo sobre la red descentralizada **NKN/TUNA**, respaldados por una flota redundante de nodos relé de baja latencia.
-
----
-
-## Qué resuelve
-
-| Caso de uso | Servicios soportados | Requisitos en el router |
-| ::-- | ::-- | ::-- |
-| **Cuarto de radio remoto (Windows)** | Escritorio Remoto (RDP `3389`), Hamlib CAT (`4532`), flrig / WSJT-X / DXSpider (`7300`), VNC (`5900`) | **Ninguno ** (cero puertos abiertos) |
-| **Oreja remota SDR tras CGNAT 4G/5G** | OpenWebRX+ (`8073`), SpyServer (`5555`), `rtl_tcp` (`1234`) en Raspberry Pi o Linux | **Ninguno** (atraviesa CGNAT móvil) |
-| **Packet, BBS y Voz Digital** | LinBPQ AXUDP (`10093`, `93p`), Pi-Star / WPSD (`80`, `443`), DVSwitch / AllStarLink (`8080`, `5038`, UDP `50000-50010`) | **Ninguno** (sin DNS dinámico) |
+ShackLink conecta el ordenador de tu cuarto de radio con tu portátil o PC de viaje de forma privada y cifrada. Funciona aunque tu estación esté conectada mediante un router doméstico normal o una tarjeta móvil 4G/5G.
 
 ---
 
-## Descarga (v1.1.1)
+## ¿Qué puedes hacer con ShackLink?
 
-Descarga el binario correspondiente a tu sistema en [**Releases → v1.1.1**](../../releases/latest):
-
-* **Windows 64-bit (recomendado):** `shacklink-gui-windows-amd64.exe` (interfaz gráfica sin consola) X `shacklink-windows-amd64.exe` (CLI / servicio desatendido).
-* **Linux x86_64:** `shacklink-linux-amd64` y `shacklink-gui-linux-amd64`.
-* **Raspberry Pi:** `shacklink-rpi-arm64` (Pi 3/4/5 64-bit) y `shacklink-rpi-armv7` (Pi 2/3 32-bit).
+* **Operar tu cuarto de radio a distancia:** abre la pantalla completa de tu PC del cuarto de radio en tu portátil (Escritorio Remoto) y maneja tus programas habituales (WSJT-X, Ham Radio Deluxe, flrig, N1MM, logbook...) como si estuvieras sentado frente a la emisora.
+* **Escuchar tu receptor SDR remoto:** conéctate a tu receptor **OpenWebRX+** o **SpyServer** instalado en el campo o en una Raspberry Pi con conexión móvil 4G/5G, sin abrir ni un solo puerto.
+* **Enlazar nodos Packet y voz digital:** conecta nodos **LinBPQ**, hotspots **Pi-Star / WPSD** o pasarelas **DVSwitch** de forma segura sin depender de DNS dinámicos.
 
 ---
 
-## Inicio Rápido (3 minutos)
+## Paso 1: Descarga el programa
 
-### 1. Activa tu indicativo y recibe 1 GB gratis
+Descarga el archivo correspondiente a tu ordenador en **[Releases → v1.1.1](../../releases/latest)**:
 
-©Activa tu indicativo desde la app gráfica o en consola:
-
-```bash
-shacklink activate --callsign EA2NN --channel hamqth
-```
-
-### 2. Arranca la Estación y genera el código de emparejamiento
-
-```bash
-shacklink station --callsign EA2NN
-shacklink pair-code
-```
-
-### 3. Empareja tu PC cliente y conecta en 1 comando
-
-```bash
-shacklink pair --uri "shacklink://pair?..." --label "Portatil"
-shacklink client --station EA2NN --profile shack
-```
+* **Para Windows (recomendado — con ventana y botones):**
+  Descarga **`shacklink-gui-windows-amd64.exe`**. No requiere instalación: haz doble clic para abrirlo.
+* **Para Linux de escritorio (con ventana y botones):**
+  Descarga **`shacklink-gui-linux-amd64`**.
+* **Para Raspberry Pi (uso 24/7 sin pantalla):**
+  Descarga **`shacklink-rpi-arm64`** (Raspberry Pi 3, 4 o 5) o **`shacklink-rpi-armv7`** (Raspberry Pi 2/3 antigua).
 
 ---
 
-## Modelo de Datos y Recargas (Zero-Crypto)
+## Paso 2: Configuración en 3 minutos (sin consola)
 
-* **Prueba gratuita:** 1 GB incluido al verificar tu indicativo.
-* **Sin caducidad:** los GB que compres no caducan nunca.
-* **Solo paga la bajada real:** el contador solo descuenta tráfico en sentido **stación → cliente**.
+Para funcionar, ShackLink distingue dos papeles muy sencillos:
+1. **Estación:** el ordenador que se queda encendido junto a tu emisora o receptor SDR.
+2. **Cliente:** el portátil o PC desde el que te conectas cuando estás fuera de casa.
 
-| Bono | Datos incluidos | Precio |
-| ::-- | ::-- | ::-- |
-| **Bono QRP** | 50 GB | 5 € |
-| **Bono Estación Base** | 150 GB | 12 € |
-| **Bono Radioclub / BBS** | 400 GB | 25 € |
+### A) En el ordenador del cuarto de radio (Estación)
+1. Abre **`shacklink-gui-windows-amd64.exe`**.
+2. **Activa tu indicativo:** escribe tu indicativo (por ejemplo, `EA2NN`) y pulsa en verificar. Recibirás un código por correo electrónico (usando tu email registrado en **HamQTH**) o por radio/correo **Winlink** (`TU_INDICATIVO@winlink.org`). Al confirmar el código, recibirás **1 GB gratuito** para probarlo.
+3. **Inicia la Estación:** pulsa el botón para arrancar en modo **Estación**.
+4. **Genera el código de enlace:** pulsa en **Generar código de emparejamiento**. Te aparecerá un texto/código válido durante 5 minutos para vincular tu portátil.
 
-👉’ **Recarga automática por indicativo:** [https://ea2nn.com/shacklink/](https://ea2nn.com/shacklink/)
+### B) En tu portátil de viaje (Cliente)
+1. Abre **`shacklink-gui-windows-amd64.exe`** en tu portátil.
+2. **Vincula tu estación:** pega el código de emparejamiento generado en el paso anterior y ponle un nombre fácil (por ejemplo, *"Shack Casa"*). Solo tendrás que hacer esto una vez.
+3. **Conecta:** selecciona tu estación, elige el perfil **Shack** (para cuarto de radio) o **SDR** (para receptor) y pulsa **Conectar**.
+
+### C) Abre tus programas habituales
+Una vez conectado, ShackLink crea un puente directo en tu propio portátil (`127.0.0.1`):
+
+* **Para ver la pantalla de tu PC del cuarto de radio:** abre el programa **Conexión a Escritorio Remoto** que viene incluido en Windows, escribe **`127.0.0.1:13389`** y pulsa Conectar.
+* **Para escuchar tu OpenWebRX+ remoto:** abre tu navegador web (Chrome, Firefox, Edge) y entra en **`http://127.0.0.1:18073`**.
+* **Para conectar SpyServer (SDR#):** pon la dirección **`127.0.0.1:15555`**.
+* **Para control de emisora (Hamlib CAT):** apunta tu programa a **`127.0.0.1:14532`**.
 
 ---
 
-## Documentación Detallada (Wiki)
+## Datos gratuitos y bonos sin caducidad
 
-* [Arranque desatendido 24/7 en Windows (DPAPI + S4U)](../../wiki/Windows-Servicio-24x7)
-* [Instalación 24/7 en Raspberry Pi y Linux (systemd)](../../wiki/RaspberryPi-Linux-24x7)
-* [Perfiles de radio, Packet AX.25, Pi-Star Y DVSwitch](../../wiki/Perfiles-y-Puertos)
-* [Preguntas frecuentes y resolución de problemas](../../wiki/FAQ)
+* **1 GB gratuito de bienvenida** al validar tu indicativo (sin tarjeta ni compromisos).
+* **Solo cuenta lo que recibes:** el contador únicamente descuenta los datos que bajan desde tu estación hacia tu portátil (imagen de pantalla o audio SDR). Mover el dial o pulsar PTT apenas gasta unos kilobytes.
+* **Los bonos no caducan nunca:** si agotas el gigabyte gratuito, puedes recargar saldo asociado directamente a tu indicativo en **[ea2nn.com/shacklink/](https://ea2nn.com/shacklink/)**:
+  * **Bono QRP (50 GB):** 5 €
+  * **Bono Estación Base (150 GB):** 12 €
+  * **Bono Radioclub / BBS (400 GB):** 25 €
 
 ---
 
-Proyecto mantenido por **Iván (EA2NN)** y **Casillas Radio Club (EA4RKC)** · *73!*
+## Guías avanzadas (Wiki)
+
+Si quieres dejar tu estación arrancando sola tras un corte de luz o configurar enlaces digitales avanzados, consulta nuestras guías paso a paso:
+
+* **[Cómo dejar ShackLink funcionando 24/7 en Windows al encender el PC](../../wiki/Windows-Servicio-24x7)**
+* **[Cómo instalar ShackLink 24/7 en una Raspberry Pi o Linux](../../wiki/RaspberryPi-Linux-24x7)**
+* **[Lista completa de perfiles y puertos (Packet AX.25, Pi-Star, DVSwitch)](../../wiki/Perfiles-y-Puertos)**
+* **[Preguntas frecuentes y solución de dudas](../../wiki/FAQ)**
+
+---
+
+Desarrollado por **Iván (EA2NN)** y **Casillas Radio Club (EA4RKC)** · *73!*
