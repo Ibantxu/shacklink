@@ -2,7 +2,7 @@
 
 **Acceso remoto P2P cifrado para radioaficionados sin abrir puertos, sin IP fija y sin gestionar criptomonedas.**
 
-ShackLink conecta tu cuarto de radio Windows, tu receptor SDR tras conexión móvil 4G/5G (CGNAT) o tus enlaces Packet/AX.25 mediante túneles cifrados de extremo a extremo sobre la red descentralizada **NKN/TUNA**, respaldados por una flota redundante de 7 nodos relé de baja latencia.
+ShackLink conecta tu cuarto de radio Windows, tu receptor SDR tras conexión móvil 4G/5G (CGNAT) o tus enlaces Packet/AX.25 mediante túneles cifrados de extremo a extremo sobre la red descentralizada **NKN/TUNA**, respaldados por una flota redundante de nodos relé de baja latencia.
 
 ---
 
