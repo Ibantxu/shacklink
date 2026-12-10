@@ -14,6 +14,28 @@ ShackLink conecta el ordenador de tu cuarto de radio con tu portátil o PC de vi
 
 ---
 
+## ¿Por qué usar ShackLink?
+
+Comparativa rápida frente a las formas habituales de operar una estación de radio en remoto:
+
+| Característica | **ShackLink** | IP Fija + Puertos | VPN (WireGuard / OpenVPN) | UltraVNC / AnyDesk / TeamViewer | Soluciones comerciales Ham |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Modelo de coste** | ✅ Pago por uso (solo GB transferidos) | ❌ Cuota mensual fija al ISP | ⚠️ Gratis en LAN / cuota si alquilas VPS | ⚠️ Gratis con límites o licencia cara | ❌ Suscripción mensual o hardware caro |
+| **Caducidad del plan** | ✅ **No caduca nunca** (pagas solo cuando operas) | ❌ Pagas todos los meses operes o no | ❌ El VPS se paga cada mes aunque estés QRT | ❌ Licencias anuales o mensuales | ❌ Suscripción recurrente |
+| **CG-NAT / 4G / Starlink** | ✅ Nativo (sin IP pública ni DDNS) | ❌ Imposible sin IP pública | ❌ Requiere VPS externo puente | ✅ Funciona | ⚠️ Depende del servicio |
+| **Puertos abiertos en router** | ✅ **0 puertos abiertos** | ❌ Puertos expuestos a escaneos | ⚠️ Al menos 1 puerto (o VPS) | ✅ 0 puertos (salvo UltraVNC directo) | ⚠️ Variable según marca |
+| **Alta disponibilidad (Multinodo)** | ✅ **3 túneles en 3 nodos distintos** (failover ~3 s) | ❌ 1 caída = QRT | ❌ 1 servidor caído = corte total | ❌ Si cae su nube o corta sesión, QRT | ❌ Servidor centralizado único |
+| **Descentralización y libertad** | ✅ Red NKN/TUNA, sin avisos de "uso comercial" | ✅ Directo (dependes del ISP) | ✅ Control propio si mantienes el VPS | ❌ Bloqueos, límites de tiempo y telemetría | ❌ Ecosistema cerrado y dependencia de marca |
+| **Seguridad y aislamiento** | ✅ Cifrado E2E + lista blanca estricta por puerto | ❌ Alto riesgo sin firewall avanzado | ⚠️ Suele exponer toda la red local | ⚠️ Acceso al escritorio completo | ⚠️ Depende del proveedor |
+| **Perfiles nativos de radio** | ✅ Shack (CAT/VNC/RDP), SDR, Packet, Pi-Star, DVSwitch | ❌ Todo manual | ❌ Todo manual | ❌ Solo pantalla (sin CAT/SDR/AXUDP directo) | ⚠️ Limitado a marcas o equipos concretos |
+| **Estabilidad FT8 / WSJT-Z** | ✅ VNC en loopback + modo RDP que preserva el audio | ⚠️ RDP resetea el audio local | ⚠️ RDP resetea el audio local | ⚠️ Sin optimización específica para CAT/audio | ✅ Integrado en equipos compatibles |
+| **Consumo y plataformas** | ✅ Binario único ligero (Windows, Linux, Raspberry Pi) | ✅ Sin cliente extra | ✅ Ligero | ⚠️ Clientes pesados en RAM/CPU | ❌ A menudo requiere cajas dedicadas o solo Windows |
+| **Mantenimiento técnico** | ✅ Emparejamiento simple sin administrar servidores | ⚠️ Configurar DDNS, router y firewall | ❌ Mantener certificados, rutas y VPS | ✅ Sencillo | ✅ Sencillo (a cambio de cuota) |
+
+> **En resumen:** ShackLink combina la seguridad de una red cifrada punto a punto sin abrir puertos con la redundancia real de 3 nodos simultáneos, diseñada específicamente para el cuarto de radio y sin cuotas fijas que sigan corriendo cuando no estás en el aire.
+
+---
+
 ## Paso 1: Descarga e instala el programa
 
 Descarga el archivo correspondiente a tu sistema en **[Releases (última versión)](../../releases/latest)** o desde **[ea2nn.com/shacklink/](https://ea2nn.com/shacklink/)**:
