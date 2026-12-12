@@ -1,113 +1,116 @@
 # ShackLink
 
-**Controla tu cuarto de radio o escucha tu receptor SDR desde cualquier lugar, sin tocar el router y sin contratar IP fija.**
+**ShackLink no es otro escritorio remoto.** Es un puente de red punto a punto cifrado (TCP, UDP y audio Opus nativo) sobre **NKN + TUNA**, diseñado específicamente para radioaficionados y experimentadores.
 
-ShackLink conecta el ordenador de tu cuarto de radio con tu portátil o PC de viaje de forma privada, cifrada y estable. Funciona aunque tu estación esté tras un router doméstico normal o una conexión móvil 4G/5G (CGNAT), manteniendo sesiones largas (SDR, SSTV, WEFAX, WSJT-X) gracias a 3 rutas simultáneas con conmutación automática.
+Conecta equipos, SDRs, nodos, repetidores o tu cuarto de radio completo **detrás de CG-NAT, 4G/5G, Starlink o redes de radioclub/ayuntamiento** sin abrir un solo puerto en el router, sin IP pública, sin DynDNS y sin mantener un servidor VPN.
 
----
-
-## ¿Qué puedes hacer con ShackLink?
-
-* **Operar tu cuarto de radio a distancia:** abre la pantalla completa de tu PC del cuarto de radio en tu portátil (Escritorio Remoto) y maneja tus programas habituales (WSJT-X, Ham Radio Deluxe, flrig, N1MM, logbook...) como si estuvieras sentado frente a la emisora.
-* **Escuchar tu receptor SDR remoto:** conéctate a tu receptor **OpenWebRX+** o **SpyServer** instalado en el campo o en una Raspberry Pi con conexión móvil 4G/5G, sin abrir ni un solo puerto.
-* **Enlazar nodos Packet y voz digital:** conecta nodos **LinBPQ**, hotspots **Pi-Star / WPSD** o pasarelas **DVSwitch** de forma segura sin depender de DNS dinámicos.
+Un único binario en Go puro (`CGO_ENABLED=0`) para **Windows, Linux y Raspberry Pi**.
 
 ---
 
-## ¿Por qué usar ShackLink?
+## ¿Qué puedes montar con ShackLink en 5 minutos?
 
-Comparativa rápida frente a las formas habituales de operar una estación de radio en remoto:
+### 1. SDR privado de radioclub detrás de cualquier router (modo `strict`)
+Instala **OpenWebRX+** o **SpyServer** en una Raspberry Pi o MiniPC en la sede del club (aunque la red esté detrás de CG-NAT o de un firewall municipal). Con `"strict": true` en `config.json`, los socios acceden a `http://127.0.0.1:18073` en su navegador y **la estación bloquea cualquier otro puerto** (ni SSH, ni el resto de la LAN quedan expuestos).
 
-| Característica | **ShackLink** | IP Fija + Puertos | VPN (WireGuard / OpenVPN) | UltraVNC / AnyDesk / TeamViewer | Soluciones comerciales Ham |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Modelo de coste** | ✅ Pago por uso (solo GB transferidos) | ❌ Cuota mensual fija al ISP | ⚠️ Gratis en LAN / cuota si alquilas VPS | ⚠️ Gratis con límites o licencia cara | ❌ Suscripción mensual o hardware caro |
-| **Caducidad del plan** | ✅ **No caduca nunca** (pagas solo cuando operas) | ❌ Pagas todos los meses operes o no | ❌ El VPS se paga cada mes aunque estés QRT | ❌ Licencias anuales o mensuales | ❌ Suscripción recurrente |
-| **CG-NAT / 4G / Starlink** | ✅ Nativo (sin IP pública ni DDNS) | ❌ Imposible sin IP pública | ❌ Requiere VPS externo puente | ✅ Funciona | ⚠️ Depende del servicio |
-| **Puertos abiertos en router** | ✅ **0 puertos abiertos** | ❌ Puertos expuestos a escaneos | ⚠️ Al menos 1 puerto (o VPS) | ✅ 0 puertos (salvo UltraVNC directo) | ⚠️ Variable según marca |
-| **Alta disponibilidad (Multinodo)** | ✅ **3 túneles en 3 nodos distintos** (failover ~3 s) | ❌ 1 caída = QRT | ❌ 1 servidor caído = corte total | ❌ Si cae su nube o corta sesión, QRT | ❌ Servidor centralizado único |
-| **Descentralización y libertad** | ✅ Red NKN/TUNA, sin avisos de "uso comercial" | ✅ Directo (dependes del ISP) | ✅ Control propio si mantienes el VPS | ❌ Bloqueos, límites de tiempo y telemetría | ❌ Ecosistema cerrado y dependencia de marca |
-| **Seguridad y aislamiento** | ✅ Cifrado E2E + lista blanca estricta por puerto | ❌ Alto riesgo sin firewall avanzado | ⚠️ Suele exponer toda la red local | ⚠️ Acceso al escritorio completo | ⚠️ Depende del proveedor |
-| **Perfiles nativos de radio** | ✅ Shack (CAT/VNC/RDP), SDR, Packet, Pi-Star, DVSwitch | ❌ Todo manual | ❌ Todo manual | ❌ Solo pantalla (sin CAT/SDR/AXUDP directo) | ⚠️ Limitado a marcas o equipos concretos |
-| **Estabilidad FT8 / WSJT-Z** | ✅ VNC en loopback + modo RDP que preserva el audio | ⚠️ RDP resetea el audio local | ⚠️ RDP resetea el audio local | ⚠️ Sin optimización específica para CAT/audio | ✅ Integrado en equipos compatibles |
-| **Consumo y plataformas** | ✅ Binario único ligero (Windows, Linux, Raspberry Pi) | ✅ Sin cliente extra | ✅ Ligero | ⚠️ Clientes pesados en RAM/CPU | ❌ A menudo requiere cajas dedicadas o solo Windows |
-| **Mantenimiento técnico** | ✅ Emparejamiento simple sin administrar servidores | ⚠️ Configurar DDNS, router y firewall | ❌ Mantener certificados, rutas y VPS | ✅ Sencillo | ✅ Sencillo (a cambio de cuota) |
+### 2. Repetidor, hotspot o estación en el monte por 4G / Starlink
+Administra **Pi-Star / WPSD**, **DVSwitch**, **AllStarLink**, cuadros de telemetría solar/baterías o paneles **Node-RED** en ubicaciones remotas sin pagar IP fija ni montar túneles reversos frágiles contra un VPS.
 
-> **En resumen:** ShackLink combina la seguridad de una red cifrada punto a punto sin abrir puertos con la redundancia real de 3 nodos simultáneos, diseñada específicamente para el cuarto de radio y sin cuotas fijas que sigan corriendo cuando no estás en el aire.
+### 3. Enlaces Packet, nodos y clústeres sin DynDNS
+Monta puentes UDP y TCP persistentes para **LinBPQ (AXUDP)**, nodos **DXSpider** o servidores **CW Skimmer** autenticados por clave pública. Emparejas una vez mediante código o QR de un solo uso y el enlace sobrevive a cambios de IP y reinicios.
 
----
+### 4. Estación remota completa sin atarte a un solo software
+* **CAT directo** (`rigctld` / Hamlib y `flrig`) mapeado a tu `127.0.0.1` local para operar con tu propio log o software de digitales.
+* **Audio RX y TX nativo en Opus** (48 kHz mono, 20 ms, baja latencia) integrado en CLI y GUI, con silencio al vuelo y vinculación automática a tu sesión.
+* **Control PTT seguro** compatible con `flrig` (XML-RPC), `hamlib` (`rigctld`), puerto serie físico (`RTS` / `DTR` para interfaces como microHAM o USB-serie) o solo audio/VOX. Incluye **exclusividad de operador**, **Watchdog automático de 500 ms** (suelta PTT al instante si se pierde el audio o la red) y **TOT máximo de 180 s**.
+* **Escritorio remoto opcional (RDP / VNC)** sobre el mismo túnel si necesitas ver WSJT-X/Z, JTDX o tu software habitual en el PC del shack.
 
-## Paso 1: Descarga e instala el programa
-
-Descarga el archivo correspondiente a tu sistema en **[Releases (última versión)](../../releases/latest)** o desde **[ea2nn.com/shacklink/](https://ea2nn.com/shacklink/)**:
-
-* **Para Windows (recomendado — instalador clásico):**
-  Descarga y ejecuta **`ShackLink-Setup-windows-amd64.exe`**. Solo tienes que seguir el asistente (*Siguiente → Siguiente → Finalizar*), elegir la carpeta que prefieras y abrir **ShackLink** desde el icono del Escritorio.
-  > **Aviso de Windows SmartScreen:** al ser software independiente de radioaficionados sin certificado comercial de pago, Windows puede mostrar *"Windows protegió su PC"* la primera vez. Pulsa en **Más información** y luego en **Ejecutar de todas formas**.
-  *(Si prefieres la versión portátil sin instalador, también tienes disponibles los `.exe` sueltos dentro de Releases).*
-* **Para Linux de escritorio (con ventana y botones):**
-  Descarga **`shacklink-gui-linux-amd64`**.
-* **Para Raspberry Pi o servidores Linux sin pantalla (24/7):**
-  Descarga **`shacklink-rpi-arm64`** (Raspberry Pi 3, 4 o 5), **`shacklink-rpi-armv7`** (Raspberry Pi 2/3 antigua) o **`shacklink-linux-amd64`**.
+### 5. Modo taller (`--profile custom` + `--allow-ports`)
+¿Tienes un controlador de rotor, un conmutador de antenas web, un amplificador con interfaz LAN, Wavelog/Cloudlog o Grafana en el cuarto de radio? Autoriza ese puerto TCP o UDP en la estación y tráelo a tu `127.0.0.1` como si estuvieras enchufado al mismo switch.
 
 ---
 
-## Paso 2: Configuración en 3 minutos (sin consola ni PowerShell)
+## Perfiles incluidos de serie
 
-Al abrir **ShackLink** verás dos tarjetas grandes para elegir el papel de cada ordenador:
-
-1. **Mi cuarto de radio (Estación):** el ordenador que se queda junto a tu emisora o receptor SDR.
-2. **Conectarme desde fuera (Cliente):** el portátil o PC desde el que operas cuando estás fuera de casa.
-
-### A) En el ordenador del cuarto de radio (Estación)
-1. Abre **ShackLink** y pulsa en **Mi cuarto de radio (Estación)**.
-2. **Activa tu indicativo:** escribe tu indicativo (por ejemplo, `EA2NN`) y pulsa en verificar. Recibirás un código por correo electrónico (en tu email registrado en **HamQTH**) o por radio/correo **Winlink** (`TU_INDICATIVO@winlink.org`). Al confirmarlo recibirás **1 GB gratuito** para probarlo.
-3. **Arranque automático 24/7 (opcional):** activa el interruptor **Arrancar automáticamente 24/7** dentro de la propia ventana. ShackLink se configurará solo para encenderse tras un corte de luz sin que tengas que iniciar sesión ni abrir ninguna consola.
-4. **Genera el código de enlace:** pulsa en **Mostrar QR / Copiar código**. Te dará un código válido durante 5 minutos para vincular tu portátil.
-
-### B) En tu portátil de viaje (Cliente)
-1. Abre **ShackLink** y pulsa en **Conectarme desde fuera (Cliente)**.
-2. **Vincula tu estación:** pega el código de emparejamiento del paso anterior y ponle un nombre fácil (por ejemplo, *"Shack Casa"*). Solo tendrás que hacerlo una vez.
-3. **Conecta:** elige tu estación, selecciona la actividad (**Cuarto de radio: RDP + CAT**, **Escuchar SDR: OpenWebRX+** o **Packet: LinBPQ**) y pulsa **Conectar**.
-
-### C) Abre tus programas en 1 clic
-En cuanto aparezca el indicador en verde, no hace falta memorizar direcciones ni puertos:
-
-* **Escritorio Remoto (Windows):** pulsa el botón **Abrir Escritorio Remoto** dentro de ShackLink (o abre manualmente `127.0.0.1:13389`).
-* **OpenWebRX+:** pulsa el botón **Abrir OpenWebRX+ en el navegador** (o entra en `http://127.0.0.1:18073`).
-* **Control de emisora (Hamlib CAT):** pulsa **Copiar dirección CAT** y pégala en tu programa (`127.0.0.1:14532`).
-* **SpyServer (SDR#):** conecta a **`127.0.0.1:15555`**.
+| Perfil (`--profile`) | Uso típico | Puertos tunelizados (Remoto → Local) |
+| :--- | :--- | :--- |
+| **`shack`** | Cuarto de radio completo | RDP `3389→13389`, VNC `5900→15900`, Hamlib CAT `4532→14532`, flrig/DXSpider `7300→17300` + Audio RX/TX Opus y PTT |
+| **`sdr`** | Receptor SDR compartido | OpenWebRX+ `8073→18073`, SpyServer `5555→15555` |
+| **`packet`** | Nodos Packet / BBS | LinBPQ AXUDP `UDP 10093→10094` |
+| **`pistar`** | Hotspots DMR/D-STAR/YSF | Pi-Star / WPSD HTTP `80→18080`, HTTPS `443→18443` |
+| **`dvswitch`** | Pasarelas digitales | Dashboard `80→18080`, `8080→18081`, AMI `5038→15038`, USRP `UDP 50001–50002` |
+| **`custom`** | Cualquier proyecto TCP/UDP | Definido al vuelo con `--proto tcp|udp --remote-port X --local-port Y` |
 
 ---
 
-## Datos gratuitos y bonos sin caducidad
+## Ejemplos rápidos en consola (Linux / Raspberry Pi / Windows)
 
-* **1 GB gratuito de bienvenida** al validar tu indicativo (sin tarjeta ni compromisos).
-* **Solo cuenta lo que recibes:** el contador descuenta únicamente los datos que bajan desde tu estación hacia tu portátil (imagen de pantalla o audio SDR). Mover el dial o pulsar PTT apenas consume unos kilobytes.
-* **Control automático de saldo:** si tu estación se queda sin saldo, se detiene limpiamente y avisa en pantalla sin generar gastos inesperados.
-* **Los bonos no caducan nunca:** recarga cuando quieras asociando el saldo directamente a tu indicativo en **[ea2nn.com/shacklink/](https://ea2nn.com/shacklink/)**:
-  * **Bono QRP (50 GB):** 5 €
-  * **Bono Estación Base (150 GB):** 12 €
-  * **Bono Radioclub / BBS (400 GB):** 25 €
+```bash
+# 1) Estación de radioclub blindada SOLO para OpenWebRX+ (modo strict en config.json)
+printf '{
+  "strict": true,
+  "profiles": ["openwebrx"]
+}
+' > /var/lib/shacklink/config.json
+shacklink station --callsign EA4RKC --data /var/lib/shacklink
 
----
+# 2) Estación HF con Audio RX/TX Opus y PTT por flrig (o rts:COM5 / hamlib:127.0.0.1:4532)
+shacklink audio-devices
+shacklink station --callsign EA2NN --audio-in "USB Audio" --audio-out "USB Audio" --ptt flrig:127.0.0.1:12345
 
-## Actualización desde versiones anteriores
+# 3) Generar código/QR de emparejamiento de un solo uso (válido 24 h)
+shacklink pair-code --data /var/lib/shacklink
 
-* **Tus datos y tus GB están a salvo:** ShackLink guarda tu bóveda cifrada y tus estaciones emparejadas en una carpeta fija del sistema (`%LOCALAPPDATA%\ShackLink` en Windows y `~/.config/shacklink` en Linux). Actualizar o desinstalar el programa **nunca borra tu saldo ni tus credenciales**.
-* **Si vienes de una versión portátil anterior (v1.1.x):** instala la nueva versión, abre ShackLink y pulsa en **Importar datos existentes** para traer en 1 clic tu carpeta anterior (por ejemplo `C:\ShackLink\data`).
+# 4) Conectar desde cualquier portátil a un SDR de club o a tu cuarto de radio con audio RX/TX
+shacklink client --station EA4RKC --profile sdr
+shacklink client --station EA2NN --profile shack --audio-rx --audio-tx
 
----
-
-## Guías avanzadas (Wiki)
-
-Consulta nuestras guías paso a paso para configuraciones 24/7, uso con varios usuarios en Windows y modos digitales avanzados:
-
-* **[Cómo dejar ShackLink funcionando 24/7 en Windows (interruptor 1 clic y multiusuario)](../../wiki/Windows-Servicio-24x7)**
-* **[Cómo instalar ShackLink 24/7 en Raspberry Pi o Linux](../../wiki/RaspberryPi-Linux-24x7)**
-* **[Lista completa de perfiles y puertos (Packet AX.25, Pi-Star, DVSwitch)](../../wiki/Perfiles-y-Puertos)**
-* **[Consumo real de datos y bonos](../../wiki/Consumo-y-Bonos)**
-* **[Preguntas frecuentes y solución de dudas](../../wiki/FAQ)**
+# 5) Exponer un equipo o panel web propio (ej. conmutador de antenas en TCP 8088)
+shacklink station --callsign EA2NN --allow-ports tcp:8088
+shacklink client --station EA2NN --profile custom --proto tcp --remote-port 8088 --local-port 18088
+```
 
 ---
 
-Desarrollado por **Iván (EA2NN)** y **Casillas Radio Club (EA4RKC)** · *73!*
+## Arquitectura y seguridad
+
+* **Sin puertos abiertos ni IP pública:** Funciona tras CG-NAT, 4G/5G, Starlink o redes corporativas sin tocar el cortafuegos.
+* **Cifrado extremo a extremo (E2E) y red descentralizada:** El tráfico viaja cifrado de punta a punta con claves propias almacenadas en bóveda local (`vault.enc`); ningún servidor central puede inspeccionar tus sesiones ni convertirse en punto único de fallo.
+* **Control de acceso estricto:** Lista ACL local por clave pública, lista blanca de puertos por perfil, modo `strict` para estaciones compartidas, protección anti-flood y tope de ancho de banda de 3,5 Mbps.
+* **Multi-estación y servicio 24/7:** Gestiona varias estaciones desde un mismo cliente (por ejemplo, tu estación personal y el SDR del radioclub) y activa el arranque automático en segundo plano en Windows y Linux.
+* **Diagnóstico sin fugas:** Logs locales con rotación automática y ocultación de credenciales/tokens (`[REDACTED]`).
+
+---
+
+## 1. Descarga
+
+Descarga el instalador o binario de tu sistema desde la pestaña **Lanzamientos (Releases)** de este repositorio:
+* **Windows (Estación y Cliente con interfaz gráfica):** instalador `ShackLink-Setup-windows-amd64.exe` o binarios portables `shacklink-gui-windows-amd64.exe` y `shacklink-windows-amd64.exe`
+* **Linux (PC y escritorio):** `shacklink-gui-linux-amd64` y `shacklink-linux-amd64`
+* **Raspberry Pi / servidores ARM:** `shacklink-rpi-arm64` (64 bits) o `shacklink-rpi-armv7` (32 bits)
+
+## 2. Puesta en marcha de la Estación (PC o Raspberry Pi del shack)
+
+1. Abre **ShackLink GUI** (o lanza `shacklink station` en consola) en el equipo conectado a tu radio, SDR o nodo.
+2. Introduce tu **indicativo** (ej. `EA2NN`), selecciona opcionalmente tus tarjetas de audio RX/TX y modo PTT, y pulsa **Iniciar Estación** (o activa el arranque **24/7**).
+3. Solicita tu **bono de bienvenida gratuito de 1 GB** (verificación de indicativo).
+4. Copia el código **URI de emparejamiento** (`shacklink://pair?...`) o escanea el **código QR** generado.
+
+## 3. Conexión desde el Cliente (portátil, oficina o segunda vivienda)
+
+1. Abre **ShackLink GUI** en el equipo remoto y pega la URI `shacklink://pair?...` en **Emparejar**.
+2. Elige la estación (puedes tener varias guardadas), selecciona el perfil (`shack`, `sdr`, `packet`, etc.) y pulsa **Conectar**.
+3. El túnel quedará operativo sobre transporte `tuna` unificado sin necesidad de volver a emparejar tras reinicios o recargas.
+
+## 4. Bonos de tráfico y horas estimadas de operación
+
+Sin cuotas mensuales fijas ni caducidad forzada. Cuando agotes el bono inicial de **1 GB**, puedes recargar tráfico adicional directamente desde la aplicación:
+
+| Bono | Tráfico | Precio | Solo CAT / CW (~18 MB/h) | FT8 + Escritorio Remoto (~100 MB/h) | Fonía SSB + Audio (~180 MB/h) | SDR con Cascada (~400 MB/h) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bienvenida (Gratis)** | **1 GB** | **0 €** | ~55 h | ~10 h | ~5,5 h | ~2,5 h |
+| **Bono QRP** | **50 GB** | **5 €** | ~2.750 h | ~500 h | ~280 h | ~125 h |
+| **Bono Estación Base** | **150 GB** | **12 €** | ~8.300 h | ~1.500 h | ~850 h | ~375 h |
+| **Bono Radioclub / BBS** | **400 GB** | **25 €** | ~22.000 h | ~4.000 h | ~2.250 h | ~1.000 h |
+
+> *Nota: El consumo real depende de la tasa de refresco de pantalla, la calidad de audio configurada y si hay varios usuarios conectados simultáneamente en modo radioclub.*
