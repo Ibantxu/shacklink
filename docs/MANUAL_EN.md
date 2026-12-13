@@ -1,0 +1,84 @@
+# Official User Manual — ShackLink v1.3.1
+
+**ShackLink** lets you operate your amateur radio station remotely with no public IP address, no router port forwarding (NAT/UPnP), and no centralized VPN servers. All tunnels are end-to-end encrypted over the decentralized **NKN / TUNA** network.
+
+---
+
+## 1. Download & Checksum Verification
+
+Download official binaries from [GitHub Releases](https://github.com/Ibantxu/shacklink/releases/latest):
+
+| Platform | Desktop GUI | CLI / 24/7 Service |
+| :--- | :--- | :--- |
+| **Windows (64-bit)** | `ShackLink-Setup-windows-amd64.exe` *(recommended)* | Bundled (`shacklink-cli.exe`) |
+| **Linux (x86_64)** | `shacklink-gui-linux-amd64` | `shacklink-linux-amd64` |
+| **Raspberry Pi** | — | `shacklink-rpi-arm64` (64-bit) / `shacklink-rpi-armv7` (32-bit) |
+| **macOS** | — | `shacklink-darwin-arm64` (Apple Silicon) / `shacklink-darwin-amd64` (Intel) |
+
+```bash
+# Linux / macOS SHA-256 check
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+---
+
+## 2. Standard Data Directories
+
+Identity vaults (`vault.enc`), client ACLs (`acl.json`), and config files (`config.json`) persist across upgrades:
+
+* **Windows:** `%LOCALAPPDATA%\ShackLink`
+* **Linux / macOS (user):** `~/.config/shacklink`
+* **Linux / Raspberry Pi (`systemd` root service):** `/var/lib/shacklink`
+
+---
+
+## 3. Station Setup
+
+### Option A: Desktop GUI (Windows & Linux)
+1. Open **ShackLink** (`ShackLink.exe` or `./shacklink-gui-linux-amd64`).
+2. In **My Radio Shack (Station)**, enter your callsign and click **Activate Station** (via HamQTH or Winlink; includes **1 GB free**).
+3. Select **RX Audio input**, **TX Audio output**, and **PTT backend**, then click **Start Station** and enable **Start automatically 24/7**.
+
+### Option B: Headless CLI (Raspberry Pi / Linux Server)
+```bash
+chmod +x shacklink-rpi-arm64 && sudo mv shacklink-rpi-arm64 /usr/local/bin/shacklink
+sudo shacklink activate --callsign YOUR_CALLSIGN --channel hamqth --data /var/lib/shacklink
+sudo shacklink station --callsign YOUR_CALLSIGN --profiles sdr,packet --data /var/lib/shacklink
+```
+
+---
+
+## 4. Pairing a Remote Client
+
+1. **Station:** click **Generate Pairing Code** or run `shacklink pair-code --ttl 24h`.
+2. **Client:**
+```bash
+shacklink pair --uri "shacklink://pair?..." --alias HOME_SHACK --label Laptop
+shacklink client --station HOME_SHACK --profile shack --audio-rx --audio-tx
+```
+
+---
+
+## 5. Bidirectional Opus Audio & Remote PTT (`v1.3.1`)
+
+* **RX / TX Audio:** Opus `32 kbps` RX (`--audio-bitrate`) and `24 kbps` TX (`--tx-bitrate`). On Linux, default mic selection automatically skips `Monitor of...` loopback sources.
+* **PTT Backends (`--ptt`):** `none`, `flrig`, `hamlib`, `rts:COM2` / `rts:/dev/ttyUSB0`, `dtr:COM2` / `dtr:/dev/ttyUSB0`.
+* **On-Demand Serial Open (*Lazy Open*, `v1.3.1`):** `rts:` and `dtr:` only open the serial port between `PTT ON` and `PTT OFF`, leaving COM ports unlocked while idle so **WSJT-X, WSJT-Z, or loggers** can poll CAT locally.
+* **Safety Interlocks:** `500 ms` audio watchdog (`--tx-watchdog`), `180 s` TOT (`--tx-tot`), and instant release on window focus loss.
+
+---
+
+## 6. Practical Examples & Loopback Ports
+
+```powershell
+# Windows USB/microHAM on COM2
+& "C:\Program Files\ShackLink\shacklink-cli.exe" station --callsign YOUR_CALLSIGN --audio-in "High Definition" --audio-out "Speakers (2- High Definition" --ptt "rts:COM2"
+```
+
+| Profile | Station Service | Client Loopback (`127.0.0.1`) |
+| :--- | :--- | :--- |
+| **`shack`** | RDP (`3389/tcp`) / VNC (`5900/tcp`) | `:13389` / `:15900` |
+| **`shack`** | Hamlib (`4532/tcp`) / `flrig` (`7300/tcp`) | `:14532` / `:17300` |
+| **`sdr`** | OpenWebRX+ (`8073/tcp`) / SpyServer (`5555/tcp`) | `:18073` / `:15555` |
+| **`packet`** | LinBPQ AXUDP (`10093/udp`) | `:10093` |
+| **`pistar`** / **`dvswitch`** | Web (`80`), SSH (`22`), USRP (`34001/32001`) | `:18080`, `:12222`, `:34001`, `:32001` |

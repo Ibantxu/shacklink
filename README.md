@@ -114,3 +114,11 @@ Sin cuotas mensuales fijas ni caducidad forzada. Cuando agotes el bono inicial d
 | **Bono Radioclub / BBS** | **400 GB** | **25 €** | ~22.000 h | ~4.000 h | ~2.250 h | ~1.000 h |
 
 > *Nota: El consumo real depende de la tasa de refresco de pantalla, la calidad de audio configurada y si hay varios usuarios conectados simultáneamente en modo radioclub.*
+
+---
+
+## Documentación y Manuales / Documentation
+
+* **[Manual de Uso Completo v1.3.1 (Español)](docs/MANUAL.md)** — Instalación, audio Opus RX/TX, PTT con apertura bajo demanda (*lazy open*) y ejemplos prácticos.
+* **[Complete User Manual v1.3.1 (English)](docs/MANUAL_EN.md)** — Setup guide, Opus RX/TX audio, lazy-open serial PTT, and practical examples.
+* **[Wiki Oficial / Official Wiki](https://github.com/Ibantxu/shacklink/wiki)** — Guías rápidas por plataforma, perfiles y arquitectura técnica.
