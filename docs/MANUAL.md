@@ -1,4 +1,4 @@
-# Manual de Uso Oficial — ShackLink v1.3.1
+# Manual de Uso Oficial — ShackLink v1.4.0
 
 **ShackLink** permite operar tu cuarto de radio de forma remota sin IP pública, sin abrir puertos en el router (NAT/UPnP) y sin servidores VPN centrales. Todo el tráfico viaja cifrado de extremo a extremo sobre la red descentralizada **NKN / TUNA** mediante túneles multipath de baja latencia.
 
@@ -65,13 +65,16 @@ shacklink client --station MI_SHACK --profile shack --audio-rx --audio-tx
 
 ---
 
-## 5. Audio RX/TX en Opus y PTT remoto (`v1.3.1`)
+## 5. Audio RX/TX en Opus, vúmetro, CAT y PTT remoto (`v1.4.0`)
 
 * **Audio RX (Estación → Cliente):** Opus `32 kbps` (`--audio-bitrate 16..64`), vinculable a VNC/RDP o continuo (`--audio-always`).
 * **Audio TX (Cliente → Estación):** Opus `24 kbps` (`--tx-bitrate`). En Linux, si dejas el micrófono como predeterminado del sistema, ShackLink omite automáticamente `Monitor of...` para evitar acoples.
 * **Backends PTT (`--ptt`):** `none`, `flrig` (`127.0.0.1:12345`), `hamlib` (`127.0.0.1:4532`), `rts:COM2` / `rts:/dev/ttyUSB0` y `dtr:COM2` / `dtr:/dev/ttyUSB0`.
 * **Apertura bajo demanda (*Lazy Open*, `v1.3.1`):** `rts:` y `dtr:` solo abren el puerto COM/TTY entre `PTT ON` y `PTT OFF`, dejándolo libre en reposo para **WSJT-X, WSJT-Z, JTDX o loggers**.
 * **Seguridad TX:** Watchdog automático (`--tx-watchdog 500` ms), TOT (`--tx-tot 180` s) y corte inmediato al perder foco (`Alt+Tab`).
+* **Vúmetro RX/TX en vivo (`v1.4.0`):** 4 barras en la GUI (estación y cliente, RX y TX) vía `/api/meters` con nivel en dBFS, marca de *peak-hold* y aviso `CLIP`.
+* **Lectura CAT en tiempo real (`v1.4.0`):** soporte para Hamlib `rigctld` (`4532/tcp` → `127.0.0.1:14532`) y `flrig` XML-RPC (`12345/tcp` → `127.0.0.1:22345`). Muestra frecuencia en MHz, modo, ancho de banda y estado `RX` / `PTT ON`, activable en caliente mediante `/api/cat/config`.
+* **Estabilidad y cierre ordenado (`v1.4.0`):** *keepalive*, *backoff* exponencial en túneles TUNA (`ncp-go`), timeouts en `ProxyTCP`, apagado limpio en la GUI (`SIGINT`/`SIGTERM` y botón **Salir** —cerrar solo la pestaña del navegador no detiene el servidor local—) y saldo mínimo de estación alineado con `TunaExit` (`0.005` NKN).
 
 ---
 
@@ -98,7 +101,7 @@ sudo shacklink station --callsign TU_INDICATIVO --profiles sdr,packet --data /va
 | Perfil | Servicio en Estación | Dirección local en Cliente |
 | :--- | :--- | :--- |
 | **`shack`** | RDP (`3389/tcp`) / VNC (`5900/tcp`) | `127.0.0.1:13389` / `127.0.0.1:15900` |
-| **`shack`** | Hamlib (`4532/tcp`) / `flrig` (`7300/tcp`) | `127.0.0.1:14532` / `127.0.0.1:17300` |
+| **`shack`** | Hamlib (`4532/tcp`) / `flrig` XML-RPC (`12345/tcp`) / `flrig`-DXSpider (`7300/tcp`) | `127.0.0.1:14532` / `127.0.0.1:22345` / `127.0.0.1:17300` |
 | **`sdr`** | OpenWebRX+ (`8073/tcp`) / SpyServer (`5555/tcp`) | `127.0.0.1:18073` / `127.0.0.1:15555` |
 | **`packet`** | LinBPQ AXUDP (`10093/udp`) | `127.0.0.1:10093` |
 | **`pistar`** | Pi-Star Web (`80/tcp`) / SSH (`22/tcp`) | `127.0.0.1:18080` / `127.0.0.1:12222` |

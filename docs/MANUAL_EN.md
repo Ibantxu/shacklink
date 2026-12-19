@@ -1,4 +1,4 @@
-# Official User Manual — ShackLink v1.3.1
+# Official User Manual — ShackLink v1.4.0
 
 **ShackLink** lets you operate your amateur radio station remotely with no public IP address, no router port forwarding (NAT/UPnP), and no centralized VPN servers. All tunnels are end-to-end encrypted over the decentralized **NKN / TUNA** network.
 
@@ -59,12 +59,15 @@ shacklink client --station HOME_SHACK --profile shack --audio-rx --audio-tx
 
 ---
 
-## 5. Bidirectional Opus Audio & Remote PTT (`v1.3.1`)
+## 5. Bidirectional Opus Audio, VU Meter, CAT & Remote PTT (`v1.4.0`)
 
 * **RX / TX Audio:** Opus `32 kbps` RX (`--audio-bitrate`) and `24 kbps` TX (`--tx-bitrate`). On Linux, default mic selection automatically skips `Monitor of...` loopback sources.
 * **PTT Backends (`--ptt`):** `none`, `flrig`, `hamlib`, `rts:COM2` / `rts:/dev/ttyUSB0`, `dtr:COM2` / `dtr:/dev/ttyUSB0`.
 * **On-Demand Serial Open (*Lazy Open*, `v1.3.1`):** `rts:` and `dtr:` only open the serial port between `PTT ON` and `PTT OFF`, leaving COM ports unlocked while idle so **WSJT-X, WSJT-Z, or loggers** can poll CAT locally.
 * **Safety Interlocks:** `500 ms` audio watchdog (`--tx-watchdog`), `180 s` TOT (`--tx-tot`), and instant release on window focus loss.
+* **Live RX/TX VU Meters (`v1.4.0`):** 4 real-time GUI bars (station and client, RX and TX) via `/api/meters` showing dBFS, *peak-hold*, and `CLIP` alerts.
+* **Live CAT Dial (`v1.4.0`):** Supports Hamlib `rigctld` (`4532/tcp` → `127.0.0.1:14532`) and `flrig` XML-RPC (`12345/tcp` → `127.0.0.1:22345`). Displays frequency (MHz), mode, passband (Hz), and `RX` / `PTT ON`, switchable on the fly via `/api/cat/config`.
+* **Session Stability & Graceful Shutdown (`v1.4.0`):** TUNA/NCP *keepalive* and exponential backoff, `ProxyTCP` timeouts, graceful GUI exit via `SIGINT`/`SIGTERM` or the **Quit** button (closing only the browser tab leaves the local server running), and station minimum balance aligned with `TunaExit` (`0.005` NKN).
 
 ---
 
@@ -78,7 +81,7 @@ shacklink client --station HOME_SHACK --profile shack --audio-rx --audio-tx
 | Profile | Station Service | Client Loopback (`127.0.0.1`) |
 | :--- | :--- | :--- |
 | **`shack`** | RDP (`3389/tcp`) / VNC (`5900/tcp`) | `:13389` / `:15900` |
-| **`shack`** | Hamlib (`4532/tcp`) / `flrig` (`7300/tcp`) | `:14532` / `:17300` |
+| **`shack`** | Hamlib (`4532/tcp`) / `flrig` XML-RPC (`12345/tcp`) / `flrig`-DXSpider (`7300/tcp`) | `:14532` / `:22345` / `:17300` |
 | **`sdr`** | OpenWebRX+ (`8073/tcp`) / SpyServer (`5555/tcp`) | `:18073` / `:15555` |
 | **`packet`** | LinBPQ AXUDP (`10093/udp`) | `:10093` |
 | **`pistar`** / **`dvswitch`** | Web (`80`), SSH (`22`), USRP (`34001/32001`) | `:18080`, `:12222`, `:34001`, `:32001` |

@@ -20,8 +20,8 @@ Administra **Pi-Star / WPSD**, **DVSwitch**, **AllStarLink**, cuadros de telemet
 Monta puentes UDP y TCP persistentes para **LinBPQ (AXUDP)**, nodos **DXSpider** o servidores **CW Skimmer** autenticados por clave pública. Emparejas una vez mediante código o QR de un solo uso y el enlace sobrevive a cambios de IP y reinicios.
 
 ### 4. Estación remota completa sin atarte a un solo software
-* **CAT directo** (`rigctld` / Hamlib y `flrig`) mapeado a tu `127.0.0.1` local para operar con tu propio log o software de digitales.
-* **Audio RX y TX nativo en Opus** (48 kHz mono, 20 ms, baja latencia) integrado en CLI y GUI, con silencio al vuelo y vinculación automática a tu sesión.
+* **CAT en vivo (`rigctld` / Hamlib y `flrig`)**: mapeado a `127.0.0.1` local (`14532` y `22345`) y con **dial VFO en tiempo real** en la GUI (frecuencia, modo, ancho de banda y PTT/RX), activable o modificable en caliente.
+* **Audio RX y TX nativo en Opus** (48 kHz mono, 20 ms, baja latencia) con **vúmetro RX/TX en vivo** (4 barras en la GUI con lectura en dBFS, *peak-hold* e indicador `CLIP`), silencio al vuelo y vinculación automática a tu sesión.
 * **Control PTT seguro** compatible con `flrig` (XML-RPC), `hamlib` (`rigctld`), puerto serie físico (`RTS` / `DTR` para interfaces como microHAM o USB-serie) o solo audio/VOX. Incluye **exclusividad de operador**, **Watchdog automático de 500 ms** (suelta PTT al instante si se pierde el audio o la red) y **TOT máximo de 180 s**.
 * **Escritorio remoto opcional (RDP / VNC)** sobre el mismo túnel si necesitas ver WSJT-X/Z, JTDX o tu software habitual en el PC del shack.
 
@@ -34,7 +34,7 @@ Monta puentes UDP y TCP persistentes para **LinBPQ (AXUDP)**, nodos **DXSpider**
 
 | Perfil (`--profile`) | Uso típico | Puertos tunelizados (Remoto → Local) |
 | :--- | :--- | :--- |
-| **`shack`** | Cuarto de radio completo | RDP `3389→13389`, VNC `5900→15900`, Hamlib CAT `4532→14532`, flrig/DXSpider `7300→17300` + Audio RX/TX Opus y PTT |
+| **`shack`** | Cuarto de radio completo | RDP `3389→13389`, VNC `5900→15900`, Hamlib CAT `4532→14532`, `flrig` XML-RPC `12345→22345`, `flrig`/DXSpider `7300→17300` + Audio RX/TX Opus, vúmetro y PTT |
 | **`sdr`** | Receptor SDR compartido | OpenWebRX+ `8073→18073`, SpyServer `5555→15555` |
 | **`packet`** | Nodos Packet / BBS | LinBPQ AXUDP `UDP 10093→10094` |
 | **`pistar`** | Hotspots DMR/D-STAR/YSF | Pi-Star / WPSD HTTP `80→18080`, HTTPS `443→18443` |
@@ -119,6 +119,6 @@ Sin cuotas mensuales fijas ni caducidad forzada. Cuando agotes el bono inicial d
 
 ## Documentación y Manuales / Documentation
 
-* **[Manual de Uso Completo v1.3.1 (Español)](docs/MANUAL.md)** — Instalación, audio Opus RX/TX, PTT con apertura bajo demanda (*lazy open*) y ejemplos prácticos.
-* **[Complete User Manual v1.3.1 (English)](docs/MANUAL_EN.md)** — Setup guide, Opus RX/TX audio, lazy-open serial PTT, and practical examples.
+* **[Manual de Uso Completo v1.4.0 (Español)](docs/MANUAL.md)** — Instalación, audio Opus RX/TX con vúmetro, CAT `rigctld`/`flrig`, PTT *lazy open* y ejemplos prácticos.
+* **[Complete User Manual v1.4.0 (English)](docs/MANUAL_EN.md)** — Setup guide, Opus RX/TX audio with live VU meters, live `rigctld`/`flrig` CAT dial, lazy-open serial PTT, and practical examples.
 * **[Wiki Oficial / Official Wiki](https://github.com/Ibantxu/shacklink/wiki)** — Guías rápidas por plataforma, perfiles y arquitectura técnica.
