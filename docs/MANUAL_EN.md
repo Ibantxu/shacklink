@@ -83,5 +83,6 @@ shacklink client --station HOME_SHACK --profile shack --audio-rx --audio-tx
 | **`shack`** | RDP (`3389/tcp`) / VNC (`5900/tcp`) | `:13389` / `:15900` |
 | **`shack`** | Hamlib (`4532/tcp`) / `flrig` XML-RPC (`12345/tcp`) / `flrig`-DXSpider (`7300/tcp`) | `:14532` / `:22345` / `:17300` |
 | **`sdr`** | OpenWebRX+ (`8073/tcp`) / SpyServer (`5555/tcp`) | `:18073` / `:15555` |
-| **`packet`** | LinBPQ AXUDP (`10093/udp`) | `:10093` |
-| **`pistar`** / **`dvswitch`** | Web (`80`), SSH (`22`), USRP (`34001/32001`) | `:18080`, `:12222`, `:34001`, `:32001` |
+| **`packet`** | LinBPQ AXUDP (`10093/udp`) | `:10094` |
+| **`pistar`** | Pi-Star/WPSD HTTP (`80/tcp`) / HTTPS (`443/tcp`) | `:18080` / `:18443` |
+| **`dvswitch`** | HTTP (`80`/`8080`), AMI (`5038/tcp`), USRP (`50001–50002/udp`) | `:18080`/`18081`, `:15038`, `:50001`–`:50002` |

@@ -103,7 +103,7 @@ sudo shacklink station --callsign TU_INDICATIVO --profiles sdr,packet --data /va
 | **`shack`** | RDP (`3389/tcp`) / VNC (`5900/tcp`) | `127.0.0.1:13389` / `127.0.0.1:15900` |
 | **`shack`** | Hamlib (`4532/tcp`) / `flrig` XML-RPC (`12345/tcp`) / `flrig`-DXSpider (`7300/tcp`) | `127.0.0.1:14532` / `127.0.0.1:22345` / `127.0.0.1:17300` |
 | **`sdr`** | OpenWebRX+ (`8073/tcp`) / SpyServer (`5555/tcp`) | `127.0.0.1:18073` / `127.0.0.1:15555` |
-| **`packet`** | LinBPQ AXUDP (`10093/udp`) | `127.0.0.1:10093` |
-| **`pistar`** | Pi-Star Web (`80/tcp`) / SSH (`22/tcp`) | `127.0.0.1:18080` / `127.0.0.1:12222` |
-| **`dvswitch`** | USRP / DVSwitch (`34001/udp`, `32001/udp`) | `127.0.0.1:34001`, `127.0.0.1:32001` |
+| **`packet`** | LinBPQ AXUDP (`10093/udp`) | `127.0.0.1:10094` |
+| **`pistar`** | Pi-Star/WPSD HTTP (`80/tcp`) / HTTPS (`443/tcp`) | `127.0.0.1:18080` / `127.0.0.1:18443` |
+| **`dvswitch`** | HTTP (`80`/`8080`), AMI (`5038/tcp`), USRP (`50001–50002/udp`) | `127.0.0.1:18080`/`18081`, `:15038`, `:50001`–`:50002` |
 | **`custom`** | Puerto personalizado | `--local-port`, `--remote-port`, `--proto` |
