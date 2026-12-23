@@ -4,7 +4,7 @@
 
 Conecta equipos, SDRs, nodos, repetidores o tu cuarto de radio completo **detrás de CG-NAT, 4G/5G, Starlink o redes de radioclub/ayuntamiento** sin abrir un solo puerto en el router, sin IP pública, sin DynDNS y sin mantener un servidor VPN.
 
-Un único binario en Go puro (`CGO_ENABLED=0`) para **Windows, Linux y Raspberry Pi**.
+Un único binario en Go puro (`CGO_ENABLED=0`) para **Windows, Linux, Raspberry Pi, macOS y Android (arm64)**.
 
 ---
 
@@ -21,7 +21,7 @@ Monta puentes UDP y TCP persistentes para **LinBPQ (AXUDP)**, nodos **DXSpider**
 
 ### 4. Estación remota completa sin atarte a un solo software
 * **CAT en vivo (`rigctld` / Hamlib y `flrig`)**: mapeado a `127.0.0.1` local (`14532` y `22345`) y con **dial VFO en tiempo real** en la GUI (frecuencia, modo, ancho de banda y PTT/RX), activable o modificable en caliente.
-* **Audio RX y TX nativo en Opus** (48 kHz mono, 20 ms, baja latencia) con **vúmetro RX/TX en vivo** (4 barras en la GUI con lectura en dBFS, *peak-hold* e indicador `CLIP`), silencio al vuelo y vinculación automática a tu sesión.
+* **Audio RX y TX nativo en Opus** (48 kHz mono, 20 ms, baja latencia) con **vúmetro RX/TX en vivo** (4 barras en la GUI con lectura en dBFS, *peak-hold* e indicador `CLIP`), modo **Navegador (Web Audio)** para móvil/sin PulseAudio, silencio al vuelo y vinculación automática a tu sesión.
 * **Control PTT seguro** compatible con `flrig` (XML-RPC), `hamlib` (`rigctld`), puerto serie físico (`RTS` / `DTR` para interfaces como microHAM o USB-serie) o solo audio/VOX. Incluye **exclusividad de operador**, **Watchdog automático de 500 ms** (suelta PTT al instante si se pierde el audio o la red) y **TOT máximo de 180 s**.
 * **Escritorio remoto opcional (RDP / VNC)** sobre el mismo túnel si necesitas ver WSJT-X/Z, JTDX o tu software habitual en el PC del shack.
 
@@ -88,6 +88,7 @@ Descarga el instalador o binario de tu sistema desde la pestaña **Lanzamientos 
 * **Windows (Estación y Cliente con interfaz gráfica):** instalador `ShackLink-Setup-windows-amd64.exe` o binarios portables `shacklink-gui-windows-amd64.exe` y `shacklink-windows-amd64.exe`
 * **Linux (PC y escritorio):** `shacklink-gui-linux-amd64` y `shacklink-linux-amd64`
 * **Raspberry Pi / servidores ARM:** `shacklink-rpi-arm64` (64 bits) o `shacklink-rpi-armv7` (32 bits)
+* **Android (móvil/tablet arm64):** `shacklink-android-arm64.apk` (app independiente con servicio en segundo plano, WebView, OpenWebRX+ y audio RX/TX web)
 
 ## 2. Puesta en marcha de la Estación (PC o Raspberry Pi del shack)
 
@@ -119,6 +120,6 @@ Sin cuotas mensuales fijas ni caducidad forzada. Cuando agotes el bono inicial d
 
 ## Documentación y Manuales / Documentation
 
-* **[Manual de Uso Completo v1.4.0 (Español)](docs/MANUAL.md)** — Instalación, audio Opus RX/TX con vúmetro, CAT `rigctld`/`flrig`, PTT *lazy open* y ejemplos prácticos.
-* **[Complete User Manual v1.4.0 (English)](docs/MANUAL_EN.md)** — Setup guide, Opus RX/TX audio with live VU meters, live `rigctld`/`flrig` CAT dial, lazy-open serial PTT, and practical examples.
+* **[Manual de Uso Completo v1.5.0 (Español)](docs/MANUAL.md)** — Instalación, cliente Android arm64, audio web RX/TX, vúmetro, CAT `rigctld`/`flrig`, PTT *lazy open* y ejemplos prácticos.
+* **[Complete User Manual v1.5.0 (English)](docs/MANUAL_EN.md)** — Setup guide, Android arm64 APK, Web Audio RX/TX, live VU meters, `rigctld`/`flrig` CAT dial, lazy-open serial PTT, and practical examples.
 * **[Wiki Oficial / Official Wiki](https://github.com/Ibantxu/shacklink/wiki)** — Guías rápidas por plataforma, perfiles y arquitectura técnica.

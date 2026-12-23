@@ -1,4 +1,4 @@
-# Manual de Uso Oficial — ShackLink v1.4.0
+# Manual de Uso Oficial — ShackLink v1.5.0
 
 **ShackLink** permite operar tu cuarto de radio de forma remota sin IP pública, sin abrir puertos en el router (NAT/UPnP) y sin servidores VPN centrales. Todo el tráfico viaja cifrado de extremo a extremo sobre la red descentralizada **NKN / TUNA** mediante túneles multipath de baja latencia.
 
@@ -14,6 +14,7 @@ Descarga los binarios oficiales desde [Releases de GitHub](https://github.com/Ib
 | **Linux (x86_64)** | `shacklink-gui-linux-amd64` | `shacklink-linux-amd64` |
 | **Raspberry Pi** | — | `shacklink-rpi-arm64` (64 bits) / `shacklink-rpi-armv7` (32 bits) |
 | **macOS** | — | `shacklink-darwin-arm64` (Apple Silicon) / `shacklink-darwin-amd64` (Intel) |
+| **Android (arm64)** | `shacklink-android-arm64.apk` *(app independiente)* | — |
 
 ```bash
 # Verificar huella SHA-256 en Linux / macOS
@@ -34,6 +35,7 @@ ShackLink guarda tu bóveda cifrada (`vault.enc`), lista de clientes autorizados
 * **Windows:** `%LOCALAPPDATA%\ShackLink`
 * **Linux / macOS (usuario normal):** `~/.config/shacklink`
 * **Linux / Raspberry Pi (servicio `systemd` como `root`):** `/var/lib/shacklink`
+* **Android (APK):** almacenamiento privado interno de la aplicación (bóveda cifrada con clave aleatoria `vault.key` `0600`)
 
 ---
 
@@ -65,7 +67,7 @@ shacklink client --station MI_SHACK --profile shack --audio-rx --audio-tx
 
 ---
 
-## 5. Audio RX/TX en Opus, vúmetro, CAT y PTT remoto (`v1.4.0`)
+## 5. Audio RX/TX en Opus, Web Audio, vúmetro, CAT, PTT y Android (`v1.5.0`)
 
 * **Audio RX (Estación → Cliente):** Opus `32 kbps` (`--audio-bitrate 16..64`), vinculable a VNC/RDP o continuo (`--audio-always`).
 * **Audio TX (Cliente → Estación):** Opus `24 kbps` (`--tx-bitrate`). En Linux, si dejas el micrófono como predeterminado del sistema, ShackLink omite automáticamente `Monitor of...` para evitar acoples.
@@ -75,6 +77,9 @@ shacklink client --station MI_SHACK --profile shack --audio-rx --audio-tx
 * **Vúmetro RX/TX en vivo (`v1.4.0`):** 4 barras en la GUI (estación y cliente, RX y TX) vía `/api/meters` con nivel en dBFS, marca de *peak-hold* y aviso `CLIP`.
 * **Lectura CAT en tiempo real (`v1.4.0`):** soporte para Hamlib `rigctld` (`4532/tcp` → `127.0.0.1:14532`) y `flrig` XML-RPC (`12345/tcp` → `127.0.0.1:22345`). Muestra frecuencia en MHz, modo, ancho de banda y estado `RX` / `PTT ON`, activable en caliente mediante `/api/cat/config`.
 * **Estabilidad y cierre ordenado (`v1.4.0`):** *keepalive*, *backoff* exponencial en túneles TUNA (`ncp-go`), timeouts en `ProxyTCP`, apagado limpio en la GUI (`SIGINT`/`SIGTERM` y botón **Salir** —cerrar solo la pestaña del navegador no detiene el servidor local—) y saldo mínimo de estación alineado con `TunaExit` (`0.005` NKN).
+* **Cliente Android arm64 independiente (`v1.5.0`):** APK nativo (`ForegroundService` + `WebView` sobre `127.0.0.1:18081`, sin NDK ni Termux) con respaldo DNS para entornos sin `/etc/resolv.conf`, blindaje HTTP local (`Host`/`Origin`, cookie `HttpOnly; SameSite=Strict` y cabecera `X-ShackLink-Token`), clave de bóveda aleatoria `vault.key` (`0600`) y apertura directa de OpenWebRX+ desde la propia app.
+* **Audio RX/TX Web (`v1.5.0`):** nueva opción **Navegador (Web Audio)** por WebSocket + Web Audio API (`/api/ws/audio/rx` y `/api/ws/audio/tx`) para escuchar y transmitir desde Android o sistemas sin PulseAudio.
+* **Espera de saldo y autorecuperación en estación (`v1.5.0`):** si la estación se queda por debajo del saldo mínimo, entra en modo espera sin cerrar el proceso y retoma el túnel automáticamente al recibir recarga.
 
 ---
 
